@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEL 靴 — Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+  <!-- ADMIN AUTH MODAL (Password: selkutsu) -->
+  <div class="modal-backdrop" id="adminAuthModal" style="display: none;">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+        <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
+          <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.12em; color: #111;">SEL</span>
+          <span class="admin-brand-kanji" style="width: 32px; height: 32px; font-size: 1.15rem;">靴</span>
+        </div>
+        <span style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: #71717A; letter-spacing: 0.08em; text-transform: uppercase;">ADMIN KIRISH</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #71717A; margin-bottom: 1.5rem;">
+        Boshqaruv paneliga kirish uchun parolni kiriting.
+      </p>
+      <form id="adminAuthForm">
+        <div class="form-group">
+          <label for="adminPassword" class="form-label">PAROL</label>
+          <input type="password" id="adminPassword" name="adminPassword" class="form-input" placeholder="Parolni kiriting..." required autofocus>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 1.5rem;">
+          <a href="index.html" class="nav-link">← SAYTGA QAYTISH</a>
+          <button type="submit" class="btn-checkout" style="width: auto; padding: 0.85rem 1.75rem;">KIRISH</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN ASOSIY INTERFEYSI -->
+  <div id="adminMainContent" style="display: none;">
+    <!-- HEADER -->
+    <header class="admin-header">
+      <div class="admin-title">
+        <a href="admin.html" class="admin-brand-logo">
+          <span class="admin-brand-sel">SEL</span>
+          <span class="admin-brand-kanji">靴</span>
+        </a>
+        <span class="admin-title-badge">ADMIN PANEL</span>
+      </div>
+      <div class="admin-nav-actions">
+        <a href="index.html" class="admin-nav-btn">SAYTGA O'TISH ↗</a>
+        <button type="button" class="admin-nav-btn" onclick="Admin.logout()">CHIQISH [×]</button>
+      </div>
+    </header>
+
+    <main class="container admin-content">
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="products">MAHSULOTLAR (CRUD)</button>
+        <button type="button" class="admin-tab-btn" data-tab="orders">BUYURTMALAR BAZASI</button>
+        <button type="button" class="admin-tab-btn" data-tab="settings">TELEGRAM BOT SOZLAMALARI</button>
+      </div>
+
+      <!-- 1. MAHSULOTLAR TABI -->
+      <section id="adminProductsView">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">OYOQ KIYIMLAR KATALOGI</h3>
+            <button type="button" class="btn-checkout" style="width: auto; padding: 0.65rem 1.25rem; font-size: 0.8rem;" onclick="Admin.openModal('addProductModal')">
+              + YANGI MAHSULOT QO'SHISH
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">RASM</th>
+                  <th>MODEL NOMI & KATEGORIYA</th>
+                  <th>NARX</th>
+                  <th>MAVJUD RAZMERLAR</th>
+                  <th>HERO VITRINA</th>
+                  <th>AMALLAR</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BUYURTMALAR TABI -->
+      <section id="adminOrdersView" style="display: none;">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">KELIB TUSHGAN BUYURTMALAR</h3>
+            <span style="font-size: 0.8rem; color: #71717A;">Barcha buyurtmalar brauzer xotirasida (localStorage) saqlanadi</span>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>BUYURTMA ID & VAQT</th>
+                  <th>MIJOZ</th>
+                  <th>MANZIL</th>
+                  <th>TARKIB (MODEL & RAZMER)</th>
+                  <th>SUMMA</th>
+                  <th>STATUS VA BOSHQARUV</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- JS orqali to'ldiriladi -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TELEGRAM BOT SOZLAMALARI TABI -->
+      <section id="adminSettingsView" style="display: none;">
+        <div class="admin-card" style="max-width: 650px;">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">TELEGRAM BOT INTEGRATSIYASI</h3>
+          </div>
+
+          <p style="font-size: 0.85rem; color: #52525B; margin-bottom: 1.5rem; line-height: 1.6;">
+            Do'konga tushgan buyurtmalar darhol Telegram orqali telefoningizga kelishi uchun o'zingizning Telegram Bot Token va Chat ID raqamingizni kiriting.
+          </p>
+
+          <form id="telegramConfigForm">
+            <div class="form-group">
+              <label for="tgBotToken" class="form-label">BOT TOKEN (@BotFather dan olinadi)</label>
+              <input type="text" id="tgBotToken" name="tgBotToken" class="form-input" placeholder="Masalan: 1234567890:AAH_XxXxXxXxXxXxXxXxXxXx">
+            </div>
+
+            <div class="form-group">
+              <label for="tgChatId" class="form-label">CHAT ID (Sizning yoki guruh ID raqami, @userinfobot dan olinadi)</label>
+              <input type="text" id="tgChatId" name="tgChatId" class="form-input" placeholder="Masalan: 987654321">
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap;">
+              <button type="submit" class="btn-checkout" style="width: auto; padding: 0.85rem 2rem;">
+                SOZLAMALARNI SAQLASH
+              </button>
+              <button type="button" class="btn-hero-secondary" style="color: #111; border-color: #111; padding: 0.85rem 1.75rem; font-size: 0.85rem;" onclick="Admin.testTelegram()">
+                TEST XABARINI YUBORISH ✈️
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- YANGI MAHSULOT QO'SHISH MODAL OYNASI -->
+  <div class="modal-backdrop" id="addProductModal" style="display: none;">
+    <div class="modal-card" style="max-width: 580px; max-height: 90vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="modal-title" style="margin: 0;">YANGI MAHSULOT QO'SHISH</h2>
+        <button type="button" class="drawer-close-btn" onclick="Admin.closeModal('addProductModal')">×</button>
+      </div>
+
+      <form id="addProductForm">
+        <div class="form-group">
+          <label for="prodName" class="form-label">MODEL NOMI *</label>
+          <input type="text" id="prodName" name="prodName" class="form-input" placeholder="Masalan: RETRO RUNNER '90" required>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label for="prodCategory" class="form-label">KATEGORIYA *</label>
+            <select id="prodCategory" name="prodCategory" class="form-input" style="background:#fff;">
+              <option value="krossovka">KROSSOVKA</option>
+              <option value="keda">KEDA</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodPrice" class="form-label">NARXI (SO'M) *</label>
+            <input type="number" id="prodPrice" name="prodPrice" class="form-input" placeholder="1250000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodImage" class="form-label">RASM MANZILI (URL) *</label>
+          <input type="url" id="prodImage" name="prodImage" class="form-input" placeholder="https://images.unsplash.com/..." required>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label for="prodTag" class="form-label">TAG / BELGI</label>
+            <input type="text" id="prodTag" name="prodTag" class="form-input" placeholder="NEW DROP / LIMITED">
+          </div>
+
+          <div class="form-group">
+            <label for="prodWatermark" class="form-label">WATERMARK MATN</label>
+            <input type="text" id="prodWatermark" name="prodWatermark" class="form-input" placeholder="RETRO / STREET">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">MAVJUD RAZMERLAR</label>
+          <div style="display:flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 0.35rem;">
+            <label><input type="checkbox" name="prodSizes" value="40" checked> 40</label>
+            <label><input type="checkbox" name="prodSizes" value="41" checked> 41</label>
+            <label><input type="checkbox" name="prodSizes" value="42" checked> 42</label>
+            <label><input type="checkbox" name="prodSizes" value="43" checked> 43</label>
+            <label><input type="checkbox" name="prodSizes" value="44" checked> 44</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodDesc" class="form-label">TAVSIF</label>
+          <textarea id="prodDesc" name="prodDesc" class="form-input" rows="3" placeholder="Poyabzal materiali, qulayligi haqida qisqacha..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap: 1rem; margin-top: 1.5rem;">
+          <button type="button" class="btn-hero-secondary" style="color:#111; border-color:#ccc;" onclick="Admin.closeModal('addProductModal')">BEKOR QILISH</button>
+          <button type="submit" class="btn-checkout" style="width: auto; padding: 0.85rem 1.75rem;">QO'SHISH</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SKRIPTLAR -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahsulot — SelKutsu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- STICKY HEADER (Light Mode on Product Page) -->
+  <header class="site-header theme-light">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="dot"></span>
+        <span>SelKutsu</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#katalog" class="nav-link">KATALOG</a>
+        <button type="button" class="cart-toggle-btn">
+          SAVAT <span class="cart-counter">(0)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="product-detail-section">
+    <div class="container">
+      <div id="productDetailContainer">
+        <!-- JS orqali to'ldiriladi -->
+      </div>
+    </div>
+  </main>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer" aria-label="Savatcha">
+      <div class="drawer-header">
+        <h2 class="drawer-title">SAVATCHA <span class="cart-counter">(0)</span></h2>
+        <button type="button" class="drawer-close-btn" id="cartCloseBtn">YOPISH [×]</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="cart-empty-view" id="cartEmptyView">
+          <p>SAVATCHANGIZ BO'SH</p>
+          <span>Katalogdan o'zingizga yoqqan oyoq kiyimni tanlang</span>
+        </div>
+
+        <div class="cart-items-list" id="cartDrawerItems"></div>
+
+        <div class="checkout-form-section" id="cartCheckoutSection" style="display: none;">
+          <h3 class="checkout-form-title">BUYURTMA RASMIYLASHTIRISH</h3>
+          <form id="checkoutOrderForm">
+            <div class="form-group">
+              <label for="customerName" class="form-label">ISM VA FAMILIYA *</label>
+              <input type="text" id="customerName" name="customerName" class="form-input" placeholder="Ali Valiyev" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone" class="form-label">TELEFON RAQAM *</label>
+              <input type="tel" id="customerPhone" name="customerPhone" class="form-input" placeholder="+998 90 123 45 67" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerAddress" class="form-label">MANZIL / HUDUD *</label>
+              <input type="text" id="customerAddress" name="customerAddress" class="form-input" placeholder="Toshkent sh., Chilonzor tumani..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerTelegram" class="form-label">TELEGRAM USERNAME (IXTIYORIY)</label>
+              <input type="text" id="customerTelegram" name="customerTelegram" class="form-input" placeholder="@username">
+            </div>
+
+            <div class="drawer-footer" style="padding: 1rem 0 0; border: none;">
+              <div class="cart-subtotal">
+                <span class="subtotal-label">JAMI SUMMA:</span>
+                <span class="subtotal-amount tabular-nums" id="cartSubtotalAmount">0 SO'M</span>
+              </div>
+              <button type="submit" class="btn-checkout">BUYURTMA BERISH</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-name">SelKutsu • Footwear Lab</div>
+          <p class="footer-brand-desc">
+            Erkaklar uchun maxsus saralangan street style poyabzallari. Zero-dependency va yuqori sifat.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <h4 class="footer-col-title">NAVIGATSIYA</h4>
+            <ul class="footer-nav-list">
+              <li><a href="index.html" class="footer-nav-link">BOSH SAHIFA</a></li>
+              <li><a href="index.html#katalog" class="footer-nav-link">KATALOG</a></li>
+              <li><a href="javascript:void(0)" onclick="Cart.openDrawer()" class="footer-nav-link">SAVATCHA</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">ALOQA</h4>
+            <ul class="footer-nav-list">
+              <li><a href="https://t.me/SelKutsuBot" target="_blank" rel="noopener" class="footer-nav-link">TELEGRAM (@SelKutsuBot)</a></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener" class="footer-nav-link">INSTAGRAM</a></li>
+              <li><a href="tel:+998901234567" class="footer-nav-link">+998 (90) 123-45-67</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 SelKutsu Footwear. Barcha huquqlar himoyalangan.</div>
+        <a href="admin.html" class="admin-secret-link">ADMIN PANEL [PANEL]</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SKRIPTLAR -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      Cart.init();
+      loadProductDetail();
+    });
+
+    function loadProductDetail() {
+      const container = document.getElementById("productDetailContainer");
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get("id");
+
+      if (!productId) {
+        container.innerHTML = `
+          <div class="catalog-empty">
+            <h3>MAHSULOT TANLANMAGAN</h3>
+            <p>Iltimos, asosiy sahifadagi katalogdan oyoq kiyim tanlang.</p>
+            <a href="index.html#katalog" class="btn-hero-primary" style="margin-top: 1.5rem; display: inline-block;">KATALOGGA QAYTISH</a>
+          </div>
+        `;
+        return;
+      }
+
+      const product = DataStore.getProductById(productId);
+
+      if (!product) {
+        container.innerHTML = `
+          <div class="catalog-empty">
+            <h3>MAHSULOT TOPILMADI</h3>
+            <p>Ushbu ID ga ega mahsulot mavjud emas yoki o'chirilgan.</p>
+            <a href="index.html#katalog" class="btn-hero-primary" style="margin-top: 1.5rem; display: inline-block;">KATALOGGA QAYTISH</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${product.name} — SelKutsu`;
+
+      let selectedSize = null;
+      const allSizes = [40, 41, 42, 43, 44];
+
+      container.innerHTML = `
+        <div class="product-detail-grid">
+          <!-- Galereya -->
+          <div class="gallery-wrap">
+            <div class="gallery-main-view">
+              <img id="mainGalleryImg" src="${product.images[0]}" alt="${product.name}" class="gallery-main-img">
+            </div>
+            ${product.images.length > 1 ? `
+              <div class="gallery-thumbs">
+                ${product.images.map((img, i) => `
+                  <button type="button" class="gallery-thumb-btn ${i === 0 ? 'active' : ''}" data-img="${img}">
+                    <img src="${img}" alt="${product.name}" class="gallery-thumb-img">
+                  </button>
+                `).join("")}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Mahsulot ma'lumotlari -->
+          <div class="product-info-col">
+            <div class="detail-breadcrumb">
+              <a href="index.html">ASOSIY</a> / <a href="index.html#katalog">KATALOG</a> / ${product.category.toUpperCase()}
+            </div>
+            
+            <h1 class="detail-title">${product.name}</h1>
+            <div class="detail-price tabular-nums">${DataStore.formatPrice(product.price)}</div>
+
+            <div class="detail-section-title">O'LCHAMNI TANLANG (EU):</div>
+            <div class="size-selector-grid" id="sizeSelectorGrid">
+              ${allSizes.map(size => {
+                const isAvail = product.availableSizes && product.availableSizes.includes(size);
+                return `
+                  <button 
+                    type="button" 
+                    class="size-select-btn" 
+                    data-size="${size}" 
+                    ${isAvail ? '' : 'disabled'}
+                  >
+                    ${size}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <button type="button" class="btn-add-cart" id="addToCartBtn" disabled>
+              O'LCHAMNI TANLANG
+            </button>
+
+            <div class="detail-description">
+              ${product.description || "Yuqori sifatli materiallardan tayyorlangan original streetwear modeli."}
+            </div>
+
+            <div class="detail-specs-list">
+              <div class="spec-item">
+                <span class="spec-label">Kategoriya:</span>
+                <span class="spec-value">${product.category === 'krossovka' ? 'Krossovka' : 'Keda'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Asosiy material:</span>
+                <span class="spec-value">${product.specs ? product.specs.material : 'Premium Charm / To\'r'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Taglik (Sole):</span>
+                <span class="spec-value">${product.specs ? product.specs.sole : 'EVA & Kauchuk'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Mavsum:</span>
+                <span class="spec-value">${product.specs ? product.specs.season : 'Barcha fasllar'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Kichik rasmlarni bosganda almashtirish
+      const thumbBtns = container.querySelectorAll(".gallery-thumb-btn");
+      const mainImg = document.getElementById("mainGalleryImg");
+      thumbBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          thumbBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const newSrc = btn.getAttribute("data-img");
+          if (mainImg) mainImg.src = newSrc;
+        });
+      });
+
+      // Razmer tanlash
+      const sizeBtns = container.querySelectorAll(".size-select-btn");
+      const addBtn = document.getElementById("addToCartBtn");
+
+      sizeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          sizeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize = Number(btn.getAttribute("data-size"));
+
+          if (addBtn) {
+            addBtn.disabled = false;
+            addBtn.textContent = `SAVATCHAGA QO'SHISH [${selectedSize}]`;
+          }
+        });
+      });
+
+      // Savatga qo'shish tugmasi
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          if (!selectedSize) {
+            Cart.showToast("Iltimos, avval o'lchamni tanlang!");
+            return;
+          }
+          Cart.addItem(product, selectedSize);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
