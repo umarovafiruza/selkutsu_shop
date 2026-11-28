@@ -57,6 +57,20 @@ function initHeroShowcase() {
   const detailBtn = document.getElementById("heroDetailBtn");
   const previewsContainer = document.getElementById("heroPreviews");
 
+  // Dastlabki hero ma'lumotlarini sinxronlash
+  const firstDrop = heroDrops[0];
+  if (firstDrop) {
+    if (watermarkEl) watermarkEl.textContent = firstDrop.watermark || "DROP";
+    if (tagEl) tagEl.textContent = firstDrop.tag || "EXCLUSIVE DROP";
+    if (titleEl) titleEl.textContent = firstDrop.name;
+    if (priceEl) priceEl.textContent = DataStore.formatPrice(firstDrop.price);
+    if (detailBtn) detailBtn.href = `product.html?id=${firstDrop.id}`;
+    if (shoeImgEl) {
+      shoeImgEl.src = firstDrop.images[0];
+      shoeImgEl.alt = firstDrop.name;
+    }
+  }
+
   // Prevyu kartalarni chiqarish
   if (previewsContainer) {
     previewsContainer.innerHTML = heroDrops.map((drop, idx) => `
@@ -87,7 +101,7 @@ function initHeroShowcase() {
     // Animatsiya o'chishi
     if (shoeImgEl) {
       shoeImgEl.style.opacity = "0";
-      shoeImgEl.style.transform = "rotate(-20deg) scale(0.9)";
+      shoeImgEl.style.transform = "rotate(-16deg) scale(0.92)";
     }
     if (titleEl) titleEl.style.opacity = "0";
     if (watermarkEl) watermarkEl.style.opacity = "0";

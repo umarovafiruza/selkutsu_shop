@@ -319,17 +319,54 @@ input, select, textarea {
   width: 100%;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .hero-shoe-img {
-  max-width: 85%;
-  max-height: 85%;
+  max-width: 82%;
+  max-height: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.75));
-  transform: rotate(-12deg) scale(1);
+  background: transparent;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.78));
+  transform: rotate(-10deg) scale(1);
   transition: transform 0.5s var(--ease-smooth), opacity 0.4s ease;
+}
+
+.hero-shoe-float {
+  animation: shoeLevitate 3.8s ease-in-out infinite;
+}
+
+.hero-shoe-shadow {
+  width: 52%;
+  height: 22px;
+  margin-top: 8px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: shoeShadowPulse 3.8s ease-in-out infinite;
+}
+
+@keyframes shoeLevitate {
+  0%, 100% {
+    transform: translateY(0px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-7deg);
+  }
+}
+
+@keyframes shoeShadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.84);
+    opacity: 0.45;
+  }
 }
 
 .hero-actions {

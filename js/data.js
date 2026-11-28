@@ -3,24 +3,24 @@
  * Streetwear Footwear E-Commerce
  */
 
-// Boshlang'ich mahsulotlar (Seed Data)
+// Boshlang'ich haqiqiy mahsulotlar (Real Footwear Catalog)
 const INITIAL_PRODUCTS = [
   {
     id: 1,
-    name: "AIR TRAINER RETRO '94",
+    name: "ASICS GEL-1130 BLACK / PURE SILVER",
     category: "krossovka",
-    price: 1450000,
-    watermark: "RETRO",
-    description: "Tabiiy charm va nafas oluvchi to'rli materialdan tayyorlangan klassik ko'cha krossovkasi. Amortizatsiyali taglik va maksimal qulaylik.",
+    price: 1650000,
+    watermark: "GEL-1130",
+    description: "2008-yilgi yugurish merosidan ilhomlangan zamonaviy street-style krossovka. Nafas oluvchi qora mesh, kumushrang sintetik qoplamalar va tovon qismidagi GEL amortizatsiyasi kun bo'yi maksimal qulaylik beradi.",
     specs: {
-      material: "Premium Charm & Mesh",
-      sole: "Ko'pikli EVA & Rezina",
-      season: "Barcha fasllar"
+      material: "Nafas oluvchi Mesh & Metallik Sintetika",
+      sole: "GEL™ Texnologiyasi & TRUSSTIC™",
+      season: "Bahor / Yoz / Kuz"
     },
     images: [
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80"
+      "assets/hero-sneaker.png",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
     availableSizes: [40, 41, 42, 43, 44],
@@ -29,42 +29,62 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: 2,
-    name: "SHADOW CHUNKY RUNNER V2",
+    name: "NIKE AIR JORDAN 1 RETRO HIGH OG",
     category: "krossovka",
-    price: 1680000,
-    watermark: "SHADOW",
-    description: "Katta va massiv street-style taglikka ega bo'lgan chunky krossovka. Har kungi dinamik harakatlar va zamonaviy obrazlar uchun.",
+    price: 2450000,
+    watermark: "JORDAN 1",
+    description: "Afsonaviy Bred/Chicago ranglar uyg'unligidagi baland siluetli klassik krossovka. Tabiiy charm ustki qism va Nike Air yostiqchali taglik.",
     specs: {
-      material: "Matte Sintetika & Nubuk",
-      sole: "Oversized Chunky Taglik",
-      season: "Bahor / Kuz"
+      material: "100% Tabiiy Charm",
+      sole: "Air-Sole Amortizatsiya & Kauchuk",
+      season: "Barcha fasllar"
     },
     images: [
-      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
-    availableSizes: [41, 42, 43],
+    availableSizes: [41, 42, 43, 44],
     isFeaturedHero: true,
     tag: "NEW DROP"
   },
   {
     id: 3,
-    name: "RAW CANVAS SKATE LOW",
-    category: "keda",
-    price: 890000,
-    watermark: "CANVAS",
-    description: "Mustahkam paxta matosidan tikilgan yengil keda. Vulkanizatsiyalangan elastik taglik va o'zgarmas minimalist siluet.",
+    name: "NEW BALANCE 9060 TRIPLE BLACK",
+    category: "krossovka",
+    price: 2150000,
+    watermark: "NB 9060",
+    description: "99X seriyasining futuristik talqini. To'lqinsimon massiv taglik, ABZORB va SBS qo'sh amortizatsiyasi hamda premium zamsh detallar.",
     specs: {
-      material: "Og'ir Canvas Paxta",
-      sole: "Vulkanizatsiyalangan kauchuk",
-      season: "Yoz / Bahor"
+      material: "Premium Zamsh & Mesh",
+      sole: "ABZORB & SBS Chunky Taglik",
+      season: "Bahor / Kuz"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [40, 41, 42, 43],
+    isFeaturedHero: true,
+    tag: "TRENDING"
+  },
+  {
+    id: 4,
+    name: "VANS OLD SKOOL CLASSIC",
+    category: "keda",
+    price: 980000,
+    watermark: "VANS",
+    description: "O'zgarmas yon chiziqli (Jazz Stripe) skeyt klassikasi. Mustahkam zamsh va og'ir kanvas matosi hamda waffle naqshli vulkanizatsiyalangan taglik.",
+    specs: {
+      material: "Zamsh & Og'ir Kanvas Paxta",
+      sole: "Waffle Kauchuk Vulkanizatsiya",
+      season: "Bahor / Yoz / Kuz"
     },
     images: [
       "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
     availableSizes: [40, 41, 42, 43, 44],
@@ -72,116 +92,178 @@ const INITIAL_PRODUCTS = [
     tag: "ESSENTIAL"
   },
   {
-    id: 4,
-    name: "OBSIDIAN HIGH TOP V1",
-    category: "krossovka",
-    price: 1850000,
-    watermark: "OBSIDIAN",
-    description: "To'q qora mat rangdagi baland krossovka. To'piqni qattiq ushlaydigan fiksator va premium charm qoplamasi.",
+    id: 5,
+    name: "NIKE AIR FORCE 1 '07 WHITE",
+    category: "keda",
+    price: 1550000,
+    watermark: "AF1",
+    description: "1982-yildan beri urfdan tushmaydigan toza oq rangli klassik keda. Qattiq tikilgan charm ustki qism va yashirin Air amortizatsiyasi.",
     specs: {
-      material: "Matte Charm & Qattiq Kauchuk",
-      sole: "High-Grip Kauchuk",
-      season: "Kuz / Qish"
+      material: "Premium Silliq Charm",
+      sole: "Nike Air & Qattiq Kauchuk",
+      season: "Barcha fasllar"
     },
     images: [
       "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
-    availableSizes: [40, 42, 43, 44],
-    isFeaturedHero: true,
-    tag: "LIMITED"
-  },
-  {
-    id: 5,
-    name: "RETRO RUNNER '87 GREY",
-    category: "krossovka",
-    price: 1320000,
-    watermark: "RUNNER",
-    description: "80-yillar retro yugurish poyabzali uslubida qayta yaratilgan shahar krossovkasi. Har kuni kiyish uchun qulay va yengil.",
-    specs: {
-      material: "Zamshe & To'rli Matolar",
-      sole: "Ikki qavatli EVA",
-      season: "Bahor / Yoz / Kuz"
-    },
-    images: [
-      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80"
-    ],
-    sizes: [40, 41, 42, 43, 44],
-    availableSizes: [40, 41, 43, 44],
+    availableSizes: [40, 41, 42, 43, 44],
     isFeaturedHero: false,
-    tag: "STREET"
+    tag: "CLASSIC"
   },
   {
     id: 6,
-    name: "MONOCHROME SUEDE KEDA",
+    name: "ADIDAS SAMBA OG CORE BLACK",
     category: "keda",
-    price: 980000,
-    watermark: "SUEDE",
-    description: "Tabiiy zamshdan ishlangan bir tekis qora rangdagi keda. Oq chiziqlar va minimalist toza tikuvlar.",
+    price: 1480000,
+    watermark: "SAMBA",
+    description: "Minimalist shahar uslubining timsoli. Yumshoq charm, tumshuq qismidagi T-shaklli zamsh qoplama va tabiiy gum kauchuk taglik.",
     specs: {
-      material: "Tabiiy Zamsh",
-      sole: "Kauchuk Vulkanizatsiya",
-      season: "Bahor / Kuz"
+      material: "Tabiiy Charm & Zamsh",
+      sole: "Tabiiy Gum Kauchuk",
+      season: "Bahor / Yoz / Kuz"
     },
     images: [
       "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
-    availableSizes: [41, 42, 44],
+    availableSizes: [41, 42, 43, 44],
     isFeaturedHero: false,
-    tag: "CLEAN"
+    tag: "STREET"
   },
   {
     id: 7,
-    name: "CYBER TECH TRAINER",
+    name: "NEW BALANCE 530 SILVER",
     category: "krossovka",
-    price: 1750000,
-    watermark: "CYBER",
-    description: "Futuristik arxitektura va elastik bog'ich tizimiga ega shahar krossovkasi. Harakat erkinligi uchun maxsus geometriya.",
+    price: 1690000,
+    watermark: "NB 530",
+    description: "2000-yillar yugurish estetikasi va kundalik qulaylik uyg'unligi. Yengil to'rli material va ABZORB taglik texnologiyasi.",
     specs: {
-      material: "Texnik Sintetika & TPU",
-      sole: "Segmentli Kauchuk",
-      season: "Barcha fasllar"
-    },
-    images: [
-      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80"
-    ],
-    sizes: [40, 41, 42, 43, 44],
-    availableSizes: [40, 41, 42, 43],
-    isFeaturedHero: false,
-    tag: "TECHWEAR"
-  },
-  {
-    id: 8,
-    name: "OFF-WHITE STREET SLIP-ON",
-    category: "keda",
-    price: 850000,
-    watermark: "SLIPON",
-    description: "Bog'ichsiz, qulay elastik yon qo'shimchalarga ega yengil keda. Streetwear uslubidagi erkin va kundalik tanlov.",
-    specs: {
-      material: "Mustahkam Brezent & To'qima",
-      sole: "Moslashuvchan Kauchuk",
+      material: "Mesh & Metallik Sintetik Charm",
+      sole: "ABZORB Ko'pikli Taglik",
       season: "Yoz / Bahor"
     },
     images: [
-      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [40, 41, 43, 44],
+    isFeaturedHero: false,
+    tag: "RETRO"
+  },
+  {
+    id: 8,
+    name: "NIKE DUNK LOW RETRO PANDA",
+    category: "krossovka",
+    price: 1790000,
+    watermark: "DUNK",
+    description: "Oq va qora kontrastli eng mashhur street-style siluet. Yumshoq yoqa qismi va kundalik kiyish uchun chidamli charm qoplama.",
+    specs: {
+      material: "Matte Tabiiy Charm",
+      sole: "Ikki rangli Kauchuk",
+      season: "Bahor / Kuz"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80"
     ],
     sizes: [40, 41, 42, 43, 44],
     availableSizes: [40, 42, 43, 44],
     isFeaturedHero: false,
-    tag: "COMFORT"
+    tag: "POPULAR"
+  },
+  {
+    id: 9,
+    name: "CONVERSE CHUCK 70 HI BLACK",
+    category: "keda",
+    price: 1120000,
+    watermark: "CHUCK 70",
+    description: "1970-yillar arxiv modelining yaxshilangan versiyasi. Qalin 12oz organik paxta, OrthoLite yumshoq ichki patak va laklangan taglik.",
+    specs: {
+      material: "12oz Organik Kanvas",
+      sole: "OrthoLite & Vulkanizatsiyalangan Kauchuk",
+      season: "Bahor / Yoz / Kuz"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [40, 41, 42, 44],
+    isFeaturedHero: false,
+    tag: "ICONIC"
+  },
+  {
+    id: 10,
+    name: "SALOMON XT-6 GTX BLACK",
+    category: "krossovka",
+    price: 2650000,
+    watermark: "XT-6",
+    description: "Gorpcore va techwear uslubining yetakchisi. Suv o'tkazmaydigan GORE-TEX membrana, Quicklace tez bog'lash tizimi va Contagrip taglik.",
+    specs: {
+      material: "GORE-TEX Membrana & TPU",
+      sole: "Mud Contagrip® & Agile Chassis",
+      season: "Kuz / Qish / Bahor"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [41, 42, 43],
+    isFeaturedHero: false,
+    tag: "GORPCORE"
+  },
+  {
+    id: 11,
+    name: "ADIDAS CAMPUS 00S CARBON",
+    category: "keda",
+    price: 1420000,
+    watermark: "CAMPUS",
+    description: "2000-yillar skeyt madaniyatidan ilhomlangan keng tilchali va qalin bog'ichli zamsh keda. Qora-kulrang matte palitra.",
+    specs: {
+      material: "Qalin Tabiiy Zamsh",
+      sole: "Kauchuk Cupsole",
+      season: "Bahor / Kuz"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [40, 41, 42, 43],
+    isFeaturedHero: false,
+    tag: "SKATE"
+  },
+  {
+    id: 12,
+    name: "NIKE AIR MAX 97 SILVER BULLET",
+    category: "krossovka",
+    price: 2280000,
+    watermark: "AIR MAX",
+    description: "Tezyurar poyezdlar dizaynidan ilhomlangan to'liq uzunlikdagi Max Air havo yostiqchali va nur qaytaruvchi 3M chiziqli krossovka.",
+    specs: {
+      material: "3M Reflektor & Mesh",
+      sole: "Full-Length Max Air",
+      season: "Barcha fasllar"
+    },
+    images: [
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1000&q=80"
+    ],
+    sizes: [40, 41, 42, 43, 44],
+    availableSizes: [41, 42, 43, 44],
+    isFeaturedHero: false,
+    tag: "LIMITED"
   }
 ];
 
 // LocalStorage kalitlari
 const STORAGE_KEYS = {
-  PRODUCTS: "streetwear_products_v1",
+  PRODUCTS: "streetwear_products_v2",
   CART: "streetwear_cart_v1",
   ORDERS: "streetwear_orders_v1",
   ADMIN_AUTH: "streetwear_admin_auth_v1",
